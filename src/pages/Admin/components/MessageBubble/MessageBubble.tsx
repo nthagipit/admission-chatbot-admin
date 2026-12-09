@@ -1,9 +1,12 @@
 import { Bot, FileText } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Link } from "react-router-dom";
 import Avatar from "@/components/ui/Avatar";
 import type { ChatMessage } from "@/types/conversation";
 import { cn } from "@/utils/cn";
 import { formatTime } from "@/utils/format";
+import { markdownComponents } from "@/utils/utils";
 
 export function MessageBubble({
   message,
@@ -33,13 +36,22 @@ export function MessageBubble({
       >
         <div
           className={cn(
-            "rounded-card px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap",
+            "rounded-card px-4 py-2.5 text-sm leading-relaxed",
             isUser
-              ? "rounded-tr-sm bg-primary-600 text-white"
+              ? "rounded-tr-sm whitespace-pre-wrap bg-primary-600 text-white"
               : "rounded-tl-sm border border-line bg-surface text-ink",
           )}
         >
-          {message.content}
+          {isUser ? (
+            message.content
+          ) : (
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={markdownComponents}
+            >
+              {message.content}
+            </ReactMarkdown>
+          )}
         </div>
 
         {!isUser && message.citations && message.citations.length > 0 && (
