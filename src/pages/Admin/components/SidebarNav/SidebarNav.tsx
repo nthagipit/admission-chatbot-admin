@@ -39,8 +39,8 @@ function NavItem({
             collapsed && "justify-center px-0",
             nested && !collapsed && "h-9 pl-10",
             isActive || forceActive
-              ? "bg-primary-50 text-primary-700"
-              : "text-ink-muted hover:bg-slate-100 hover:text-ink",
+              ? "border border-white bg-[#f4f7fb]/95 text-ink shadow-card"
+              : "text-ink-muted hover:bg-white/50 hover:text-ink",
           )
         }
       >

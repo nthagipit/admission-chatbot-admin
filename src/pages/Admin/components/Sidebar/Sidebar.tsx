@@ -47,7 +47,7 @@ export default function Sidebar({
       <aside
         aria-label="Sidebar"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-line bg-surface transition-[width,transform] duration-200",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-[#d3dce8] bg-gradient-to-br from-[#e8eef5] via-[#dde5ef] to-[#d5dfec] transition-[width,transform] duration-200",
           compact && "lg:w-[72px]",
           mobileOpen ? "translate-x-0 shadow-pop" : "-translate-x-full",
           "lg:translate-x-0 lg:shadow-none",

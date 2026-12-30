@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 
 export const chartColors = {
-  primary: "#4f46e5",
-  success: "#16a34a",
-  warning: "#d97706",
-  danger: "#dc2626",
+  primary: "#4b6a9b",
+  success: "#2f7d4e",
+  warning: "#9a6b16",
+  danger: "#b4434a",
   muted: "#64748b",
-  grid: "#e2e8f0",
+  grid: "#dde3ec",
 };
 
 export const axisProps = {
