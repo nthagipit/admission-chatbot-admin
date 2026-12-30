@@ -13,6 +13,14 @@ const tones: Record<Tone, string> = {
   neutral: "bg-slate-100 text-slate-600",
 };
 
+const cardHoverTones: Record<Tone, string> = {
+  primary: "hover:border-primary-100 hover:bg-primary-50/70",
+  success: "hover:border-[#b7e4c7] hover:bg-success-soft/60",
+  warning: "hover:border-[#eed99b] hover:bg-warning-soft/60",
+  danger: "hover:border-[#ecc0c4] hover:bg-danger-soft/60",
+  neutral: "hover:border-line hover:bg-[#eef2f7]",
+};
+
 interface StatCardProps {
   label: string;
   value?: number;
@@ -28,10 +36,15 @@ export default function StatCard({
   tone = "primary",
 }: StatCardProps) {
   return (
-    <Card className="flex items-center gap-4 p-4">
+    <Card
+      className={cn(
+        "group flex cursor-pointer items-center gap-4 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-pop",
+        cardHoverTones[tone],
+      )}
+    >
       <span
         className={cn(
-          "flex size-10 shrink-0 items-center justify-center rounded-control",
+          "flex size-10 shrink-0 items-center justify-center rounded-control transition-transform duration-200 group-hover:scale-105",
           tones[tone],
         )}
       >
